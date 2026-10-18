@@ -1,7 +1,7 @@
 ---
 title: Automated dependency updates on GitLab CI
 description: A note on running Renovate as a scheduled pipeline
-pubDate: 2026-11-01
+pubDate: 2026-10-18
 updatedDate: ''
 heroImage: ../../assets/blog/the_alchemists_studio_1544bp09p_0_k643b139z_download_medium.jpeg
 imageCredit: Thomas, Gérard, The Alchemist's Studio 1663-1720
@@ -14,9 +14,9 @@ tags:
 
 Updating project dependencies has never been one of my favorite activities. Do it manually, and you might spend countless hours meddling with the package requirements and still end up with a broken CI. Maintaining multiple projects with a small team is sometimes makes this unmanageable; I have seen many projects that have given up on the job of updating dependencies until things stop working.
 
-Our team of three at der Freitag never came to that point thanks to [Gil Forcada](https://github.com/gforcada)'s idea of setting aside one Friday every month for only the dependency updates but it was certainly not everyone's favorite day of the month. 
+Our team of three at der Freitag never came to that point thanks to [Gil Forcada](https://github.com/gforcada)'s idea of setting aside one Friday every month for only the dependency updates but it is certainly not everyone's favorite day of the month.
 
-In the end, these struggles led us to give automated dependency update tools a try. We already knew about [Dependabot](https://github.com/dependabot), one of the most famous dependency tools. But Dependabot only works on the Github and since we are using Gitlab for most of the der Freitag repositories it was  not an option for us. 
+In the end, these struggles led us to give automated dependency update tools a try. We already knew about [Dependabot](https://github.com/dependabot), one of the most famous dependency tools. But Dependabot only works on the Github and since we are using Gitlab for most of the der Freitag repositories it not an option for us.
 
 GitLab's [dependency scanning](https://docs.gitlab.com/user/application_security/dependency_scanning/) sounds like it might be the useful in this situation, but it is a security feature: it tells you a dependency has a known vulnerability; It does not open a merge request that bumps it. Useful, but it leaves the actual updating to whoever remembers. [Renovate](https://docs.renovatebot.com/modules/platform/gitlab/) fills that gap, it has proper GitLab (and [Codeberg](https://codeberg.org/)) support and it is working great.
 
@@ -56,11 +56,11 @@ variables:
 
 There are three ways to give access to the Renovate; personal access token, project access token, group access token. We have choose to use the group access token for our organization but I assume there is not much difference in terms of usage or security, but more of a preference. You can follow [this](https://docs.renovatebot.com/modules/platform/gitlab/#authentication) documentation section if you would like to use other options.
 
-For the group access token, on the organization main page, we will click the **`Settings -> Access token`** and then click on \*\*`Add new token` button. This token needs to have at least permissions to create issues and merge requests, for this we need to give the role of `Developer` to this group. Gitlab automatically will create a bot for this group at the first run of the Gitlab CI and we will see this bot on the Renovate merge requests.
+For the group access token, on the organization main page, we will click the **`Settings -> Access token`** and then click on `Add new token` button. This token needs to have at least permissions to create issues and merge requests, for this we need to give the role of `Developer` to this group. Gitlab automatically will create a bot for this group at the first run of the Gitlab CI and we will see this bot on the Renovate merge requests.
 
 ## Scheduling the Pipeline
 
-We can manually run a pipeline but being a developer means we are lazy, so we want to schedule things. For this, on the renovate-runner repository of your own, click **`Settings → CI/CD → Pipeline schedules -> New Schedule`** and create one that you think is manageable, for a start I recommend running it once a week so that you can spare one day of yours to review and merge the MRs. 
+We can manually run a pipeline but developers are lazy, so we want to schedule things. For this, on the renovate-runner repository of your own, click **`Settings → CI/CD → Pipeline schedules -> New Schedule`** and create one that you think is manageable, for a start I recommend running it once a week so that you can spare one day of yours to review and merge the MRs. 
 
 ## How to Configure each Repository
 
@@ -113,7 +113,7 @@ For the repository specific configuration, we have to add a `renovate.json` file
 
 `prConcurrentLimit` caps how many merge requests are open at once. Without it, switching Renovate on for a repository that has not been updated in a year produces a wall of merge requests (which can result everyone starts ignoring it on day one). Instead we are limiting it to 5 for most of our repositories. This allows us to keep the merge requests at a manageable level.
 
-We turned `osvVulnerabilityAlerts` on, because this allows us to see the security alerts separate on the dashboard. It is important to get these merged as soon as possible and they shouldn't disappear within tons or existing updates. Also, don't forget to turn `prCreation` to immediate for the `vulnerabilityAlerts`, because you don't want an important security update to be capped because of the `prConcurrentLimit` that we just set. 
+We turned `osvVulnerabilityAlerts` on, because this allows us to see the security alerts separate on the dashboard. It is important to get these merged as soon as possible and they shouldn't disappear within tons or existing updates. Also, don't forget to turn `prCreation` to immediate for the `vulnerabilityAlerts`, because you don't want an important security update to be capped by the `prConcurrentLimit` that we just set. 
 
 `RENOVATE_MINIMUM_RELEASE_AGE` makes it wait before proposing an update. It is a possibility that the new release of a package has a bug or a vulnerability, therefore giving it at least a week is important before merging. We have seen a lot of `supply chain attacks` for the open source projects in the last couple of years which makes this feature even more important. 
 
