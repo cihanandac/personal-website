@@ -1,9 +1,11 @@
 ---
 title: Moving Plone within Docker Compose
 description: Adding Plone to Docker Compose for a better developer environment
-pubDate: 2026-10-31
+pubDate: 2027-05-31
 updatedDate: 2026-10-11
 heroImage: ''
+imageCredit: ''
+imageAlt: ''
 tags:
   - plone
   - docker
