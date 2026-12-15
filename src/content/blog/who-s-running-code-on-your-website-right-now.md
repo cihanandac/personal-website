@@ -24,9 +24,9 @@ That leads to two problems:
 
 This second problem is why I built script-auditor. Attackers have learned that they don't need to breach your servers. They only need to breach a server you already trust. This is called a web supply chain attack. We've seen it a worrying number of times this year. With LLMs making it easier to write convincing, well-hidden malicious code, I don't expect that to slow down.
 
-A Content Security Policy tells the browser which hosts it may load scripts from, but a hacked script comes from the vendor's usual host, so it passes. Sub-resource Integrity pins a script to an exact hash, which doesn't work for scripts vendors update all the time. Tools that only tell you "this file changed" aren't much help either, because these files change every day for harmless reasons. You end up with alert fatigue and stop reading the alerts.
+A Content Security Policy tells the browser which hosts it may load scripts from, but a hacked script comes from the vendor's usual host, so it passes. Tools that only tell you "this file changed" aren't much help either, because these files change every day for harmless reasons. You end up with alert fatigue and stop reading the alerts.
 
-So the real question isn't whether a script changed. It's whether the change is a routine update or something that should worry you. I wanted make sure that the websites I manage to get an answer to that question quickly.
+So the real question isn't whether a script changed. It's whether the change is a routine update or something that should worry you. I wanted make sure the websites I manage to get an answer to that question quickly.
 
 ## What script-auditor does
 
@@ -40,10 +40,10 @@ If the verdict is suspicious or worse, or a script shows up from a host you've n
 
 Along the way it also fixes the first problem. It can publish a small status site that lists which scripts run on which page, with each script's versions, verdicts and history. You finally have an inventory you can point to.
 
-## Where does the project stands now?
+## Where does the project stand now?
 
 script-auditor is at version 0.1.0. Right now it works with OpenAI, or any endpoint that speaks the OpenAI Responses API, and it sends notifications to Slack. Both are areas I'd like to expand.
 
 It's free and open source. If you run a website that loads third-party code (which is probably every website), give it a try. Open an issue for anything you'd like to see improved, report bugs when you hit them, or send a pull request. I'd love to hear how it works on your sites.
 
-Project Github Page: [https://github.com/cihanandac/script-auditor](https://github.com/cihanandac/script-auditor)
+Project GitHub Page: [https://github.com/cihanandac/script-auditor](https://github.com/cihanandac/script-auditor)
