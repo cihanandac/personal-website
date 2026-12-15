@@ -1,7 +1,7 @@
 ---
 title: Who's running code on your website right now?
 description: script-auditor is a tool for keeping your website secure by constantly watching and auditing the third party scripts.
-pubDate: 2026-12-14
+pubDate: 2026-12-15
 updatedDate: ''
 heroImage: ../../assets/blog/1280px-Les_collecteurs_d'impôts_-_Marinus_van_Reymerswale_-_Musée_du_Louvre_Peintures_RF_1989_6.jpg
 imageCredit: "Painting: Les collecteurs d'impôts — Marinus van Reymerswale, Musée du Louvre, Paris (RF 1989 6)."
