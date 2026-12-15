@@ -15,11 +15,10 @@ If you've worked on a modern website, you know how this goes. Marketing wants a 
 
 Most of the time that's fine. It's simply how the web works now. But it means the code running on your site can change at any moment without you shipping anything. A vendor pushes an update on a Tuesday afternoon, and every visitor gets it right away.
 
-That leads to two problems.
+That leads to two problems:
 
-First, you mostly don't know what's loaded. Ask a team how many third-party scripts run on their homepage and what each of them does, and you'll usually get a shrug. The list grows quietly over the years, and nobody owns the full picture.
-
-Second, and much more serious: if one of those vendors gets compromised, the attacker's code runs on your pages. It has the same access as your own code to forms, cookies, login fields and payment inputs. Your users could be handing data to an attacker for days before anyone notices.
+- First, you mostly don't know what's loaded. Ask a team how many third-party scripts run on their homepage and what each of them does, and you'll usually get a shrug. The list grows quietly over the years, and nobody owns the full picture.
+- Second, and much more serious: if one of those vendors gets compromised, the attacker's code runs on your pages. It has the same access as your own code to forms, cookies, login fields and payment inputs. Your users could be handing data to an attacker for days before anyone notices.
 
 ## Web supply chain attacks
 
