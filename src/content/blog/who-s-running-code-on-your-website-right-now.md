@@ -24,6 +24,8 @@ That leads to two problems:
 
 This second problem is why I built script-auditor. Attackers have learned that they don't need to breach your servers. They only need to breach a server you already trust. This is called a web supply chain attack. We've seen it a worrying number of times this year. With LLMs making it easier to write convincing, well-hidden malicious code, I don't expect that to slow down.
 
+The biggest one came in November. Attackers slipped malicious code into [Optimizely's A/B-testing snippets](https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/), and for about 16 hours visitors of 178 organizations, including the BBC, CNN and HSBC, loaded a card skimmer and crypto stealer from a host every one of those sites trusted ([BleepingComputer](https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/) has a good summary). Just days earlier, the same kind of loader had shown up in [Kissmetrics, StorifyMe and minute-ly scripts](https://www.infostealers.com/article/beyond-optimizely-malicious-scripts-traced-across-four-web-services/).
+
 A Content Security Policy tells the browser which hosts it may load scripts from, but a hacked script comes from the vendor's usual host, so it passes. Tools that only tell you "this file changed" aren't much help either, because these files change every day for harmless reasons. You end up with alert fatigue and stop reading the alerts.
 
 So the real question isn't whether a script changed. It's whether the change is a routine update or something that should worry you. I wanted make sure the websites I manage to get an answer to that question quickly.
